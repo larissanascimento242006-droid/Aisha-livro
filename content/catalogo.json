@@ -1,0 +1,22 @@
+{
+  "livro": {
+    "titulo": "AQUAMARINE",
+    "subtitulo": "A história de Aisha Dlamini"
+  },
+  "capitulos": [
+    {
+      "id": "01-oito-pontos-e-meio",
+      "numero": 1,
+      "romano": "I",
+      "titulo": "Oito Pontos e Meio",
+      "arquivo": "capitulos/01-oito-pontos-e-meio.md",
+      "ilustracoes": [
+        {
+          "apos": "fim",
+          "arquivo": null,
+          "legenda": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AQUAMARINE — A história de Aisha Dlamini</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="trancado carregando">
+  <div class="tranca" id="tranca">
+    <div class="tranca-cartao">
+      <div class="tranca-medusa" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke-linecap="round">
+          <path d="M30 96 C 38 30, 162 30, 170 96 Q 156 112, 142 96 Q 128 112, 114 96 Q 100 112, 86 96 Q 72 112, 58 96 Q 44 112, 30 96 Z" fill="rgba(84,171,251,0.10)" stroke="#3C8CEA" stroke-width="2.4"/>
+          <path d="M52 88 C 60 46, 140 46, 148 88" stroke="#76CCFD" stroke-width="1.6" opacity="0.8"/>
+          <circle cx="104" cy="62" r="2.2" fill="#76CCFD" opacity="0.5"/>
+          <path d="M56 100 C 50 132, 66 152, 56 186" stroke="#3C8CEA" opacity="0.85" stroke-width="2"/>
+          <path d="M82 102 C 92 142, 74 166, 88 208" stroke="#54ABFB" opacity="0.8" stroke-width="2"/>
+          <path d="M110 102 C 104 142, 124 162, 112 202" stroke="#76CCFD" opacity="0.8" stroke-width="2"/>
+          <path d="M138 100 C 146 128, 130 152, 144 184" stroke="#3C8CEA" opacity="0.75" stroke-width="2"/>
+        </svg>
+      </div>
+      <h1 class="tranca-titulo">AQUAMARINE</h1>
+      <p class="tranca-sub">Livro trancado. Digite o código para entrar.</p>
+      <form id="formulario-tranca" autocomplete="off">
+        <input type="password" id="codigo" placeholder="código" aria-label="Código do livro" required>
+        <button type="submit">Abrir o livro</button>
+      </form>
+      <p class="tranca-erro" id="tranca-erro" role="alert"></p>
+    </div>
+  </div>
+
+  <main class="palco" id="palco">
+    <div class="livro" id="livro" aria-label="Livro AQUAMARINE">
+      <div class="lombada" aria-hidden="true"></div>
+    </div>
+
+    <div class="zona-canto zona-esquerda" id="zona-esquerda" title="Página anterior"></div>
+    <div class="zona-canto zona-direita" id="zona-direita" title="Próxima página"></div>
+
+    <nav class="controles" aria-label="Navegação do livro">
+      <button class="botao-nav" id="botao-anterior" aria-label="Página anterior">&#8249;</button>
+      <div class="leitura-status">
+        <div class="barra-progresso"><div class="barra-progresso-preenchimento" id="barra-progresso"></div></div>
+        <div class="rotulo-progresso" id="rotulo-progresso">—</div>
+      </div>
+      <button class="botao-nav" id="botao-proximo" aria-label="Próxima página">&#8250;</button>
+    </nav>
+
+    <div class="susurro" id="susurro" role="status"></div>
+  </main>
+
+  <script src="conteudo-criptografado.js"></script>
+  <script src="js/livro.js"></script>
+</body>
+</html>

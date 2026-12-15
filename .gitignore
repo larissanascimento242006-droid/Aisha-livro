@@ -1,0 +1,4 @@
+# Nunca publicar o texto dos capítulos sem criptografia.
+# Estes arquivos ficam apenas na sua cópia local do projeto.
+content/capitulos/*.md
+src/conteudo-gerado.js
