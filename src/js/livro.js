@@ -81,7 +81,11 @@
     '<p class="paragrafo' + (extra ? ' ' + extra : '') + '">' + converterInline(texto) + '</p>';
 
   function calcularModo() {
-    return window.innerWidth <= 820 ? 'simples' : 'duplo';
+    const largura = window.innerWidth;
+    const altura = window.innerHeight || largura;
+    if (largura > 820) return 'duplo';
+    if (largura > altura * 1.35) return 'duplo';
+    return 'simples';
   }
 
   function maxIndice() {
@@ -273,20 +277,28 @@
         ancoraAtual = bloco.id;
         continue;
       }
+      const SUFIXO_MINIMO = 10;
+      const PREFIXO_MINIMO = 24;
       let texto = bloco.texto;
       let primeiraParte = true;
       while (texto.length) {
         const palavras = texto.split(' ');
         let lo = 1, hi = palavras.length, melhor = 1;
-        const extra = (bloco.tipo === 'paragrafo' && bloco.html.indexOf('capitular') !== -1 && primeiraParte)
-          ? 'capitular sem-recuo' : '';
+        const capitular = bloco.tipo === 'paragrafo' && bloco.html.indexOf('capitular') !== -1 && primeiraParte;
+        const extra = capitular ? 'capitular sem-recuo' : '';
         const testa = k => cabe(htmlParagrafo(palavras.slice(0, k).join(' '), extra));
         while (lo <= hi) {
           const meio = (lo + hi) >> 1;
           if (testa(meio)) { melhor = meio; lo = meio + 1; } else { hi = meio - 1; }
         }
+        if (palavras.length - melhor < SUFIXO_MINIMO && melhor > PREFIXO_MINIMO) {
+          melhor = palavras.length - SUFIXO_MINIMO;
+        }
+        const continua = !primeiraParte;
         if (!acumulado) ancoraAtual = bloco.id;
-        acumulado += htmlParagrafo(palavras.slice(0, melhor).join(' '), extra);
+        acumulado += htmlParagrafo(
+          palavras.slice(0, melhor).join(' '),
+          capitular ? 'capitular sem-recuo' : (continua ? 'sem-recuo' : ''));
         fecharPagina();
         texto = palavras.slice(melhor).join(' ');
         primeiraParte = false;

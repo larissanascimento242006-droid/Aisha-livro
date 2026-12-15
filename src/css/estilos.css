@@ -721,6 +721,22 @@ body.modo-simples .medidor { left: 0; width: 100%; }
   .miolo { font-size: clamp(11.5px, 1.7vh, 14px); font-size: clamp(11.5px, 1.7dvh, 14px); }
 }
 
+/* Telas baixas (celular na horizontal): colunas estreitas pedem texto
+   alinhado à esquerda e livro aproveitando melhor a altura. */
+@media (max-height: 480px) {
+  .livro {
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+  }
+  .miolo {
+    font-size: clamp(10px, 2.8dvh, 13px);
+    line-height: 1.5;
+    text-align: left;
+  }
+  .miolo p { text-indent: 1.25em; }
+  .zona-canto { height: 40dvh; bottom: 6dvh; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .folha, .face::after, .barra-progresso-preenchimento { transition-duration: 0.01s !important; }
   .medusa-capa, .medusa-capa .medusa-tentaculos, .ondas-abertura { animation: none !important; }
