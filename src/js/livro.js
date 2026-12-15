@@ -139,6 +139,14 @@
     for (const cap of catalogo.capitulos) {
       docs[cap.id] = analisarMarkdown(textos[cap.id]);
     }
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await Promise.race([
+          document.fonts.ready,
+          new Promise(resolve => setTimeout(resolve, 2500))
+        ]);
+      }
+    } catch (erro) { /* segue com as fontes de reserva */ }
     criarMedidor();
     modo = calcularModo();
     document.body.classList.toggle('modo-simples', modo === 'simples');
@@ -407,13 +415,15 @@
   function renderFolhas() {
     livroEl.querySelectorAll('.folha').forEach(f => f.remove());
     folhas = [];
-    totalFolhas = Math.ceil(paginas.length / 2);
+    totalFolhas = modo === 'duplo' ? Math.ceil(paginas.length / 2) : paginas.length;
     for (let i = 0; i < totalFolhas; i++) {
       const folha = document.createElement('div');
       folha.className = 'folha';
+      const indiceFrente = modo === 'duplo' ? 2 * i : i;
+      const indiceVerso = modo === 'duplo' ? 2 * i + 1 : -1;
       folha.innerHTML =
-        '<div class="face frente">' + htmlPagina(paginas[2 * i]) + '</div>' +
-        '<div class="face verso">' + htmlPagina(paginas[2 * i + 1]) + '</div>';
+        '<div class="face frente">' + htmlPagina(paginas[indiceFrente]) + '</div>' +
+        '<div class="face verso">' + (indiceVerso >= 0 && paginas[indiceVerso] ? htmlPagina(paginas[indiceVerso]) : '<div class="pagina leitura" aria-hidden="true"></div>') + '</div>';
       livroEl.appendChild(folha);
       folhas.push(folha);
     }
@@ -513,7 +523,8 @@
     const distancia = Math.abs(alvo - folhaAtual);
     if (distancia <= 2) {
       const delta = alvo > folhaAtual ? 1 : -1;
-      while (folhaAtual !== alvo) {
+      let seguranca = 0;
+      while (folhaAtual !== alvo && seguranca++ < 60) {
         await virar(delta);
       }
       return;
@@ -551,7 +562,17 @@
 
   function salvarPonto() {
     try {
-      localStorage.setItem(CHAVE_PONTO, JSON.stringify({ pagina: indicePaginaVisivel() }));
+      const visivel = paginas[indicePaginaVisivel()];
+      const ponto = { pagina: indicePaginaVisivel() };
+      if (visivel) {
+        if (visivel.tipo === 'leitura') {
+          ponto.capId = visivel.capId;
+          ponto.ancora = visivel.ancora;
+        } else {
+          ponto.tipo = visivel.tipo;
+        }
+      }
+      localStorage.setItem(CHAVE_PONTO, JSON.stringify(ponto));
     } catch (e) { /* sem localStorage disponível */ }
   }
 
@@ -560,9 +581,19 @@
       const bruto = localStorage.getItem(CHAVE_PONTO);
       if (!bruto) return;
       const ponto = JSON.parse(bruto);
-      const pagina = Number(ponto && ponto.pagina);
-      if (!pagina || pagina < 1 || pagina > paginas.length - 1) return;
-      folhaAtual = modo === 'duplo' ? Math.floor(pagina / 2) : pagina;
+      let destino = -1;
+      if (ponto && ponto.capId) {
+        destino = paginas.findIndex(p =>
+          p.tipo === 'leitura' && p.capId === ponto.capId && p.ancora === ponto.ancora);
+      } else if (ponto && ponto.tipo) {
+        destino = paginas.findIndex(p => p.tipo === ponto.tipo);
+      }
+      if (destino < 0) {
+        const pagina = Number(ponto && ponto.pagina);
+        if (!Number.isInteger(pagina) || pagina < 0 || pagina >= paginas.length) return;
+        destino = pagina;
+      }
+      folhaAtual = modo === 'duplo' ? Math.floor(destino / 2) : destino;
       folhaAtual = Math.max(0, Math.min(maxIndice(), folhaAtual));
       pontoRestaurado = true;
     } catch (e) { /* ponto corrompido: ignora */ }
@@ -572,6 +603,10 @@
 
   function reconstruir() {
     if (!paginas.length) return;
+    if (virando) {
+      setTimeout(reconstruir, 350);
+      return;
+    }
     const visivel = paginas[indicePaginaVisivel()];
     let ancora = null;
     if (visivel) {
