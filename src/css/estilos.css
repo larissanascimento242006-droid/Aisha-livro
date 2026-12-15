@@ -711,6 +711,17 @@ body.modo-simples .medidor { left: 0; width: 100%; }
   .num-pagina { font-size: 10px; }
   .zona-canto { width: 18vw; height: 28vh; bottom: 12vh; height: 28dvh; bottom: 12dvh; }
   .controles { width: min(560px, 94vw); gap: 10px; }
+
+  /* Título da capa: no celular o tamanho passa a seguir a LARGURA da tela
+     (antes dependia só da altura e estourava a página estreita).
+     "AQUAMARINE" ocupa ~8,3em com o espaçamento; a área útil da capa é
+     ~72vw, o que permite no máximo ~8,6vw por em de fonte. */
+  .titulo-capa {
+    font-size: clamp(20px, 8vw, 44px);
+    letter-spacing: 0.11em;
+    max-width: 100%;
+  }
+  .subtitulo-capa { font-size: clamp(12px, 3.2vw, 16px); }
 }
 
 @media (max-width: 380px) {
@@ -719,22 +730,27 @@ body.modo-simples .medidor { left: 0; width: 100%; }
     width: min(90vw, calc((100dvh - 160px) * 0.75));
   }
   .miolo { font-size: clamp(11.5px, 1.7vh, 14px); font-size: clamp(11.5px, 1.7dvh, 14px); }
+  .titulo-capa { font-size: clamp(19px, 7.8vw, 38px); letter-spacing: 0.1em; }
 }
 
-/* Telas baixas (celular na horizontal): colunas estreitas pedem texto
-   alinhado à esquerda e livro aproveitando melhor a altura. */
+/* Telas baixas (celular na horizontal): a página única continua única,
+   mas com proporção mais larga para aproveitar o espaço disponível. */
 @media (max-height: 480px) {
-  .livro {
+  body.modo-simples .livro {
+    aspect-ratio: 5 / 4;
+    width: min(92vw, calc((100vh - 140px) * 1.25));
+    width: min(92vw, calc((100dvh - 140px) * 1.25));
     max-height: calc(100vh - 120px);
     max-height: calc(100dvh - 120px);
   }
   .miolo {
-    font-size: clamp(10px, 2.8dvh, 13px);
-    line-height: 1.5;
+    font-size: clamp(11px, 2.8dvh, 14px);
+    line-height: 1.55;
     text-align: left;
   }
   .miolo p { text-indent: 1.25em; }
   .zona-canto { height: 40dvh; bottom: 6dvh; }
+  .titulo-capa { font-size: clamp(18px, 7vh, 34px); letter-spacing: 0.1em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

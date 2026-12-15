@@ -81,11 +81,7 @@
     '<p class="paragrafo' + (extra ? ' ' + extra : '') + '">' + converterInline(texto) + '</p>';
 
   function calcularModo() {
-    const largura = window.innerWidth;
-    const altura = window.innerHeight || largura;
-    if (largura > 820) return 'duplo';
-    if (largura > altura * 1.35) return 'duplo';
-    return 'simples';
+    return window.innerWidth <= 820 ? 'simples' : 'duplo';
   }
 
   function maxIndice() {
